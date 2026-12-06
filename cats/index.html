@@ -102,6 +102,7 @@
       position: absolute;
       inset: 0;
       transition: opacity 0.3s ease;
+      z-index: 1;
     }
 
     .card.open .cover {
@@ -116,6 +117,27 @@
     .card.active {
       transform: scale(2);
       z-index: 1000;
+    }
+
+    .card-number {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: clamp(24px, 5vw, 36px);
+      height: clamp(24px, 5vw, 36px);
+      background: #fff;
+      border: 2px solid #2c6e91;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: clamp(13px, 2.5vw, 18px);
+      color: #2c6e91;
+      z-index: 30;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      line-height: 1;
     }
 
     @keyframes zoomIn {
@@ -290,6 +312,10 @@ function setRandomBackgrounds() {
       const svgArray = Array.from({ length: totalCards }, (_, i) => svgs[i % svgs.length]);
       svgArray.sort(() => Math.random() - 0.5);
 
+      // Номери 1–20 у випадковому порядку для кожної сесії
+      const numbers = Array.from({ length: totalCards }, (_, i) => i + 1);
+      numbers.sort(() => Math.random() - 0.5);
+
       svgArray.forEach((svgMarkup, i) => {
         const card = document.createElement("div");
         card.classList.add("card");
@@ -302,8 +328,13 @@ function setRandomBackgrounds() {
         svgContainer.classList.add("svg-icon");
         svgContainer.innerHTML = svgMarkup;
 
+        const numberEl = document.createElement("div");
+        numberEl.classList.add("card-number");
+        numberEl.textContent = numbers[i];
+
         card.appendChild(svgContainer);
         card.appendChild(cover);
+        card.appendChild(numberEl);
 
         card.addEventListener("click", () => {
           const activeCard = document.querySelector(".card.active");
